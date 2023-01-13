@@ -161,35 +161,33 @@ Node baru akan selalu ditambahkan setelah node terakhir apa sebuah list, apabila
 void append(Node** head_ref, int new_data) 
 { 
    
-    // 1. allocate node
+    // inisialisasi node
     Node* new_node = new Node();
    
-    // Used in step 5
+    // inisialisasi eksplorasi list
     Node *last = *head_ref;
    
-    // 2. Put in the data
+    // memasukkan data
     new_node->data = new_data; 
    
-    // 3. This new node is going to be 
-    // the last node, so make next of 
-    // it as NULL
+    // karena node ini akan menjadi node terakhir
+    // maka jadikan node selanjutnya sebagai NULL
     new_node->next = NULL; 
    
-    // 4. If the Linked List is empty,
-    // then make the new node as head
+    // apabila list kosong, maka buat node baru sebagai head
     if (*head_ref == NULL) 
     { 
         *head_ref = new_node; 
         return; 
     } 
    
-    // 5. Else traverse till the last node
+    // selain itu, eksplorasi list sampai node terakhir
     while (last->next != NULL)
     {
         last = last->next; 
     }
    
-    // 6. Change the next of last node
+    // ubah node lanjutan dari node terakhir
     last->next = new_node; 
     return; 
 } 
