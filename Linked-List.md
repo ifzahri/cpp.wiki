@@ -86,3 +86,71 @@ int main(int argc, char const *argv[])
     return 0;
 }
 ```
+
+Dasar operasi yang dapat dilakukan di Linked List ini adalah 
+### Insertion
+Metode insertion pada node dapat dilakukan dengan tiga cara, yaitu
+
+1. Di depan list
+
+Node baru akan selalu berada di depan head dari List, dan node baru akan menjadi head baru dari list tersebut. Apabila diberikan List 10->15->20->25 dan node 5 ditambahkan di depan, maka List akan menjadi 5->10->15->20->25 dan 5 akan menjadi head baru di list tersebut. Apabila diasumsikan sebuah function untuk menambahkan node di depan list adalah push(), maka push() harus menerima sebuah pointer ke head pointer karena push() harus merubah head pointer sebelumnya untuk diarahkan ke node yang baru. Untuk selengkapnya, [Baca di sini](https://www.geeksforgeeks.org/how-to-write-functions-that-modify-the-head-pointer-of-a-linked-list/)
+
+![Diagram metode insertion di depan list](https://media.geeksforgeeks.org/wp-content/cdn-uploads/gq/2013/03/Linkedlist_insert_at_start.png)
+
+Berikut adalah salah satu contoh penggunaan metode menambahkan node di depan (C++)
+```C++
+void push(Node** head_ref, int new_data)
+{
+   
+    // inisialisasi node
+    Node* new_node = new Node();
+ 
+    // masukkan data
+    new_node->data = new_data;
+ 
+    // next pada node baru sebagai head
+    new_node->next = (*head_ref);
+ 
+    // pindahkan head untuk diarahkan ke node baru
+    (*head_ref) = new_node;
+}
+```
+
+2. Setelah node tertentu
+
+Dalam menggunakan metode ini, diperlukan langkah-langkah sebagai berikut
+* Cek apakah node sebelumnya adalah NULL atau tidak
+* Inisialisasikan atau alokasikan node baru
+* Masukkan data pada node yang baru
+* Buat node setelah node baru menjadi node setelah node sebelumnya
+* Ubah node sebelumnya sebagai node baru
+
+![Diagram ](https://media.geeksforgeeks.org/wp-content/cdn-uploads/gq/2013/03/Linkedlist_insert_middle.png)
+
+```C++
+void insertAfter(Node* prev_node, int new_data)
+{
+ 
+    // cek apakah node sebelumya adalah NULL atau tidak
+    if (prev_node == NULL) {
+        cout << "The given previous node cannot be NULL";
+        return;
+    }
+ 
+    // inisialisasikan node baru
+    Node* new_node = new Node();
+ 
+    // masukkan data
+    new_node->data = new_data;
+ 
+    // buat node setelah node baru menjadi lanjutan dari node ebelumnya
+    new_node->next = prev_node->next;
+ 
+    // pindahkan lanjutan dari node sebelumnya sebagai node bari
+    prev_node->next = new_node;
+}
+```
+
+3. Di belakang list
+
+### Deletion
