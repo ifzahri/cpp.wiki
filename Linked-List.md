@@ -194,3 +194,134 @@ void append(Node** head_ref, int new_data)
 ```
 
 ### Deletion
+Dalam menghaps node, maka dapat dilakukan dengan cara
+* Cari terlebih dahulu node di depan node yang akan dihapus
+* Ubah lanjutan dari node tersebut
+* Manfaatkan `free` untuk menghapus node
+
+```C++
+#include <bits/stdc++.h>
+using namespace std;
+ 
+struct Node {
+  int number;
+  Node* next;
+};
+ 
+void Push(Node** head, int A)
+{
+  Node* n = (Node*)malloc(sizeof(Node));
+  n->number = A;
+  n->next = *head;
+  *head = n;
+}
+ 
+void deleteN(Node** head, int position)
+{
+  Node* temp;
+  Node* prev;
+  temp = *head;
+  prev = *head;
+  for (int i = 0; i < position; i++) {
+    if (i == 0 && position == 1) {
+      *head = (*head)->next;
+      free(temp);
+    }
+    else {
+      if (i == position - 1 && temp) {
+        prev->next = temp->next;
+        free(temp);
+      }
+      else {
+        prev = temp;
+ 
+        // Position was greater than
+        // number of nodes in the list
+        if (prev == NULL)
+          break;
+        temp = temp->next;
+      }
+    }
+  }
+}
+ 
+void printList(Node* head)
+{
+  while (head) {
+    if(head->next == NULL)
+      cout << "[" << head->number << "] " << "[" << head << "]->" << "(nil)" << endl;
+    else
+      cout << "[" << head->number << "] " << "[" << head << "]->" << head->next << endl;
+    head = head->next;
+  }
+  cout << endl << endl;
+}
+ 
+// Driver code
+int main()
+{
+  Node* list = (Node*)malloc(sizeof(Node));
+  list->next = NULL;
+  Push(&list, 1);
+  Push(&list, 2);
+  Push(&list, 3);
+ 
+  printList(list);
+ 
+  // Delete any position from list
+  deleteN(&list, 1);
+  printList(list);
+  return 0;
+}
+```
+
+### Search
+Dalam mencari elemen pada list, maka dapat memanfaatkan fitur looping dengan algoritma:
+* Jadikan head sebagai titik awal 
+* Jalankan looping sampai list tersebut memunculkan NULL
+* Pada setiap iterasi looping, lakukan pengecekan apakah node tersebut sama dengan apa yang kita cari. Apabila cocok, maka return true. Dan sebaliknya, lakukan return false.
+```C++
+bool searchNode(struct Node** head_ref, int key) {
+  struct Node* current = *head_ref;
+
+  while (current != NULL) {
+    if (current->data == key) return true;
+      current = current->next;
+  }
+  return false;
+}
+```
+
+### Sorting
+Kita bisa melakukan kombinasi algoritma bubble sort untuk melakukan sortir pada elemen atau node dari linked list.
+* Jadikan head sebagai node awal dan buat node lain, bernama index
+* Apabila head berisi NULL, maka return
+* Selain itu, jalankan loop sampai NULL (node terakhir)
+* Pada setiap iterasi, simpan node berikutnya pada index
+* Lakukan pengecekan node untuk menentukan mana yang lebih besar. Kalau lebih besar, tukar node saat ini dan index
+
+```C++
+// Sort the linked list
+void sortLinkedList(struct Node** head_ref) {
+  struct Node *current = *head_ref, *index = NULL;
+  int temp;
+
+  if (head_ref == NULL) {
+    return;
+  } else {
+    while (current != NULL) {
+      // index points to the node next to current
+      index = current->next;
+
+  	while (index != NULL) {
+        if (current->data > index->data) {
+          temp = current->data;
+          current->data = index->data;
+          index->data = temp;
+    	  }
+    	  index = index->next;
+  	}
+  	current = current->next;
+    }
+  }
+```
