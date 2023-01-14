@@ -3,6 +3,7 @@
 Stack adalah struktur data fundamental yang digunakan untuk menyimpan elemen secara linear (berurut). Stack mengikuti aturan LIFO (Last In, First Out) untuk melakukan operasinya. LIFO berarti elemen terakhir yang ditmabahkan ke dalam stack, akan menjadi elemen pertama yang akan dihapus. Cukup bayangkan saja tumpukan buku di atas meja. Buku yang terakhir ditumpuk (paling atas) akan menjadi buku pertama yang akan dikeluarkan dari tumpukan apabila ada operasi untuk menghapus elemen. 
 
 Berikut adalah ilustrasinya secara piktorial.
+
 ![Contoh](https://www.softwaretestinghelp.com/wp-content/qa/uploads/2019/06/pictorial-representation-of-stack.png)
 
 Seperti yang sudah diilustrasikan diatas, maka ketika kita ingin menambahkan item lain ke dalamnya, maka kita tambahkan item tersebut diatas tumpukan yang ada. Operasi ini dinamakan **Push**. Operasi push memiliki algoritma:
@@ -21,6 +22,7 @@ Operasi lainnya yang ada pada Stack ini adalah sebagai berikut
 1. **peek** --- untuk mengecek elemen paling atas pada stack, dan tidak melakukan modifikasi terhadapnya
 2. **isFull** --- untuk melihat apakah Stack sudah penuh atau tidak memiliki ruang kosong
 3. **isEmpty** --- untuk melihat apakah Stack sudah kosong atau tidak memiliki isi
+
 ![Diagram ](https://www.softwaretestinghelp.com/wp-content/qa/uploads/2019/06/Stack-Illustration.png)
 
 ## Bagian penting pada Stack
