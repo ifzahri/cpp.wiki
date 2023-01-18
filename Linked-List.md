@@ -1,5 +1,5 @@
 # Linked List
-Linked list adalah struktur data yang disususn secara linear. Tidak seperti array, elemen dari linked list tidak disimpan dalam lokasi yang kontinu, melainkan elemen tersebut dihubungkan menggunakan pointers.
+Linked list adalah struktur data yang disusun secara linear. Tidak seperti array, elemen dari linked list tidak disimpan dalam lokasi yang kontinu, melainkan elemen tersebut dihubungkan menggunakan pointers.
 
 ![Contoh Linked List](https://media.geeksforgeeks.org/wp-content/uploads/20220816144425/LLdrawio.png)
 
@@ -7,14 +7,19 @@ Linked list terdiri dari beebrapa struktur, yang mana tidak seharusnya bergantun
 
 ## Jenis Linked List
 * Simple Linked List
+
 Jenis ini dapat bergerak melalui list yang dibuat secara searah yang mengarahkan ke pointer berikutnya dari setiap node ke node lainnya. Namun, pointer yang ada pada node terakhir akan menghasilkan NULL. Jenis ini dapat dikatakan sebagai "**Singly Linked List**"
 * Doubly Linked List
+
 Pergerakan yang ada pafa jenis ini dapat bergerak secara dua arah (maju dan mundur)
 * Circular Linked List
+
 Pada jenis ini, node terakhir pada list berisi link kepada node pertama pada list tersebut.
 * Doubly Circular Linked List
-Doubly Circular adalah Circulaar Linked List yang bisa bergerak secara dua arah. Pada jenis ini, pointernya terdiri dari node setelahnya dan sebelumnya.
+
+Doubly Circular adalah Circular Linked List yang bisa bergerak secara dua arah. Pada jenis ini, pointernya terdiri dari node setelahnya dan sebelumnya.
 * Header Linked List
+
 Linked List ini memiliki header node pada awal list.
 
 ## Bentuk dan operasi dasar pada Linked List
