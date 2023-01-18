@@ -49,4 +49,97 @@ Ilustrasi
 ![Diagram](https://www.softwaretestinghelp.com/wp-content/qa/uploads/2019/07/add-element-3.jpg)
 ![Diagram](https://www.softwaretestinghelp.com/wp-content/qa/uploads/2019/07/DeQueue-operation.jpg)
 
-## Implementasi program
+## Bagian penting pada Queue
+1. Preprocessor dan Headerfile
+```C++
+#include <iostream>
+#define MAX 20
+using namespace std
+```
+Lakukan definisi menggunakan header `<iostream>` dan MAX sebagai besaran maksimal dari nilai array pada queue
+
+2. Struct
+```C++
+struct Queue {
+	int front, rear, data[MAX];
+}Q;
+```
+Deklarasi struct berisi `front` dan `rear` yang akan berfungsi sesuai yang telah ditulis sebelumnya, yaitu penunjuk atau penanda pada queue. 
+
+3. Pengecekan stack
+
+Fungsi-fungsi berikut berfungsi untuk mengecek keadaan stack, apakah Stack dalam keadaan kosong atau penuh. 
+```C++
+bool isFull() {
+	return Q.rear == MAX;
+}
+
+bool isEmpty() {
+	return Q.rear == 0;
+}
+```
+Fungsi `isEmpty()` sendiri akan mengembalikan nilai `true` (karena tipe data yang digunakan adalah `boolean`) jika nilai nya sebesar MAX, atau nilai maksimum data array, atau `false`jika tidak sama. Fungsi `isFull()` akan mengembalikan nilai `true` jika nilainya sama dengan 0, atau `false` jika tidak sama.
+
+4. Menambahkan data ke stack
+```C++
+void enqueue() {
+	if (isFull())
+	{
+		cout << "Antrian penuh!"<<endl;
+	}
+	else {
+		int data;
+		//menambahkan data ke antrian
+		cout << "Masukkan Data : ";cin >> data;
+		Q.data[Q.rear] = data;
+		//menempatkan tail pada elemen data terakhir yang ditambahkan
+		Q.rear++;
+		cout << "Data ditambahkan\n";
+	}
+}
+```
+Dalam hal menambahkan data ke antrian, maka algoritma yang perlu diperhatikan adalah
+* Cek terlebih dahulu apakah Queue sudah penuh, jika penuh, maka hentikan.
+* Jika tidak penuh, maka masukkan data ke dalam antrian dan tambahkan nilai ke "rear" untuk ditaruh di paling belakang
+* Masukkan data ke dalam tempat yang diarahlan oleh `top`
+
+5. Menghapus data dari stack
+```C++
+void dequeue() {
+	if (isEmpty())
+	{
+		cout << "Antrian masih kosong"<<endl;
+	}
+	else{
+		cout << "Mengambil data \"" << Q.data[Q.front] << "\"..." << endl;
+		//menggeser antrian data ke head
+		for (int i = Q.front; i < Q.rear; i++)
+			Q.data[i] = Q.data[i + 1];
+		//menempatkan tail pada data terakhir yang digeser
+		Q.rear--;
+	}
+}
+```
+Mirip dengan menambahkan data, ada algoritma yang perlu diperhatikan ketika ingin menghilangkan data dari queue, yaitu:
+* Periksa apakah queue kosong, jika kosong, maka hentikan.
+* Jika tidak kosong, maka geser setiap data yang ada di belakang "front" dan mengurangi atau decrement nilai "rear"
+
+6. Menampilkan data pada tumpukan
+```C++
+void printQueue() {
+	if (isEmpty()) {
+    cout << "Antrian kosong"<<endl;
+	}
+	else {
+		cout << "QUEUE : ";
+		for (int i = Q.front; i < Q.rear; i++)
+		//menambahkan koma jika data tidak terdapat di antrian pertama
+			cout << Q.data[i] << ((Q.rear-1 == i) ? "" : ",");
+		cout << endl;
+  }
+}
+```
+Dalam menampilkan data, algoritmanya adalah sebagai berikut:
+* Periksa apakah Queue kosong, jika kosong, maka hentikan.
+* Jika tidak kosong, maka lakukan penampilan data satu-persatu menggunakan perulangan atau looping
+
