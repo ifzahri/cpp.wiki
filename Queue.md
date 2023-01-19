@@ -144,3 +144,69 @@ Dalam menampilkan data, algoritmanya adalah sebagai berikut:
 * Periksa apakah Queue kosong, jika kosong, maka hentikan.
 * Jika tidak kosong, maka lakukan penampilan data satu-persatu menggunakan perulangan atau looping
 
+## Queue sebagai STL
+
+Queue sebagai standard library tentu saja mirip dengan Stack, yang mana Queue ini sendiri memiliki header library sendiri yang bernama `<queue>`. Header tersebut memiliki beberapa functions yang bisa digunakan, diantaranya adalah
+* **(constructor)** untuk melakukan insialisasi atau construct queue
+* **empty** untuk mengecek apakah container dalam keadaan kosong
+* **size** untuk mengembalikan nilai ukuran queue
+* **front** untuk mengakses elemen selanjutnya
+* **back** untuk mengakses elemen terakhir dari queue
+* **push** untuk memasukkan elemen
+* **emplace** untuk membuat dan memasukkan elemen
+* **pop** untuk menghapus elemen berikutnya
+* **swap** untuk menukar elemen
+```C++
+#include <iostream>       // std::cout
+#include <queue>          // std::queue
+using namespace std;
+
+int main () 
+{
+  queue<int> my_queue;
+  my_queue.push(7);
+  my_queue.push(3);
+  my_queue.front(); // returns 7
+  my_queue.back(); // returns 3
+}
+```
+
+Berikut adalah contoh inisialisasi queue menggunakan standard library (STL)
+```C++
+#include <iostream>
+#include <queue>
+using namespace std;
+
+void showqueue(queue<int> gq)
+{
+    queue<int> g = gq;
+    while (!g.empty())  
+    {
+        cout<<'\t'<<g.front();
+        g.pop();
+    }
+    cout<<'\n';
+}
+
+int main()
+{
+    queue<int> gqueue;
+    gqueue.push(10);
+    gqueue.push(20);
+    gqueue.push(30);
+    gqueue.push(40);
+    gqueue.push(50);
+
+    cout<<"Queue : ";
+    showqueue(gqueue);
+
+    cout<<"Queue Size : "<<gqueue.size();
+    cout<<"\nQueue Front : "<<gqueue.front();
+    cout<<"\nQueue Back : "<<gqueue.back();
+    
+    gqueue.pop();
+    cout<<"\nQueue Pop : Do .pop ";
+    cout<<"\nFinal Queue : ";
+    showqueue(gqueue);
+}
+```
