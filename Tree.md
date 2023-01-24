@@ -108,6 +108,7 @@ Operasi-operasi sederhana yang dapat dilakukan di tree diantaranya adalah sebaga
 3. Traversal, yang akan terbagi menjadi tiga metode
 
 1. Insertion
+
 Operasi insertion atau memasukkan data ke dalam tree, dilakukan dengan mencari terlebih dahulu tempat data ditaruh. Algoritma dimulai dari root. Apabila elemen yang akan dimasukkan lebih kecil dari key value, maka arahkan ke subtree sebelah kiri. Selain itu, arahkan ke subtree sebelah kanan. Lakukan hingga selesai (tidak ada elemen yang perlu dikomparasi lagi) dan masukkan data.
 ```C++
 void insert(int data) {
@@ -156,6 +157,7 @@ void insert(int data) {
 ```
 
 2. Search
+
 Algoritmanya mirip dengan memasukkan elemen ke tree. Apabila data yang dicari lebih kecil dari key value, maka lakukan pencarian ke subtree kiri, selain itu, lakukan pencarian ke subtree kanan. Setelah menemukan elemen yang cocok, lakukan return data. Apabila seluruh tree sudah dicari dan elemen tidak ditemukan, maka lakukan return NULL.
 ```C++
 struct node* search(int data) {
@@ -186,6 +188,7 @@ struct node* search(int data) {
 ```
 
 3. Traversal
+
 Traversal dalam hal ini adalah algoritma sebuah program untuk melakukan pencarian terhadap suatu elemen. Pada tree, bentuk traversal ini ada berbagai macam cara dikarenakan struktur dari tree sendiri yang tidak berbaris maupun tidak terurut, sehingga muncul berbagai pemahaman tentang bagaimana cara mencari suatu elemen pada tree. Ada tiga macam bentuk algoritma yang dapat diterapkan, yaitu:
 
 * Preorder Traversal
@@ -345,4 +348,15 @@ int main() {
 
    return 0;
 }
+```
+
+Output yang dihasilkan adalah sebagai berikut
+
+```
+Visiting elements: 27 35 [31] Element found.
+Visiting elements: 27 14 19 [ x ] Element not found (15).
+
+Preorder traversal: 27 14 10 19 35 31 42 
+Inorder traversal: 10 14 19 27 31 35 42 
+Post order traversal: 10 19 14 31 42 35 27
 ```
