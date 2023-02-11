@@ -211,3 +211,109 @@ int main() {
     }
 }
 ```
+
+# Implementasi Postfix dan Infix pada Stack
+
+Materi ini diberikan pada pertemuan pertama struktur data, dimana postfix dan infix sendiri merupakan sebuah ekspresi pada operator, dimana infix merupakan ekspresi dimana bentuk operand-operator-operand, atau operator yang berada di antara operand (a+b), dan postfix merupakan ekspresi dimana bentuk operator-operator-operand dimana operator dituliskan setelah operand selesai dituliskan.
+```
+Input: A + B * C + D
+Output: ABC*+D+
+
+Input: ((A + B) – C * (D / E)) + F
+Output: AB+CDE/*-F+  
+```
+Algoritma yang dapat dilakukan untuk mengubah ekspresi infix menjadi expresi postfix adalah sebagai berikut
+
+Anggap, `X` adalah sebuah ekspresi aritmatika yang ditulis dalam notasi infix, dan algoritma mencari ekspresi matematika yang ekuivalen dengan notasi postfix, yang dilambangkan sebagai `Y`
+1. Masukkan "(" pada stack, dan tambahkan ")" di akhir stack
+2. Lakukan pengecekan pada `X` dari kiri ke kanan, dan ulangi langkah 3 sampai 6 sampai stack kosong
+3. Apabila operand ditemukan, maka tambahkan ke `Y`
+4. Apabila kurung buka ditemukan, maka tambahkan ke stack
+5. Apabila operator ditemukan, maka
+  - Lakukan perulangan pada proses pop dari stack dan tambahkan setiap operator ke `Y` (diatas stack) yang memiliki kedudukan yang sama, atau lebih tinggi
+  - Tambahkan operator ke stack
+6. Apabila kurung tutup ditemukan, maka
+  - Lakukan perulangan pada proses pop dari stack dan tambahkan setiap operator ke `Y` (diatas stack) sampai kurung buka ditemukan
+  - Hilangkan kurung buka
+7. END
+
+Berikut adalah contoh ekspresi infix ``A+ (B*C-(D/E^F)*G)*H`` yang diubah ke postfix, dimana `^` merupakan operator eksponensial
+
+![Diagram](https://www.includehelp.com/c/Images/infix-to-postfix-in-c-using-stack.JPG)
+
+```C
+#include<stdio.h>
+#include<ctype.h>
+
+char stack[100];
+int top = -1;
+
+void push(char x)
+{
+    stack[++top] = x;
+}
+
+char pop()
+{
+    if(top == -1)
+        return -1;
+    else
+        return stack[top--];
+}
+
+int priority(char x)
+{
+    if(x == '(')
+        return 0;
+    if(x == '+' || x == '-')
+        return 1;
+    if(x == '*' || x == '/')
+        return 2;
+    return 0;
+}
+
+int main()
+{
+    char exp[100];
+    char *e, x;
+    printf("Enter the expression : ");
+    scanf("%s",exp);
+    printf("\n");
+    e = exp;
+    
+    while(*e != '\0')
+    {
+        if(isalnum(*e))
+            printf("%c ",*e);
+        else if(*e == '(')
+            push(*e);
+        else if(*e == ')')
+        {
+            while((x = pop()) != '(')
+                printf("%c ", x);
+        }
+        else
+        {
+            while(priority(stack[top]) >= priority(*e))
+                printf("%c ",pop());
+            push(*e);
+        }
+        e++;
+    }
+    
+    while(top != -1)
+    {
+        printf("%c ",pop());
+    }return 0;
+}
+
+```
+
+Output:
+```
+Enter the expression : a*b(c-d)
+a b c d - * 
+
+Enter the expression : 5/3(7+(8*4)-2)
+5 3 7 8 4 * + 2 - /
+```
