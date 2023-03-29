@@ -4,7 +4,7 @@
 
 <!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [C++ Data Structures and Algorithms Cheat Sheet](#c-data-structures-and-algorithms-cheat-sheet)
+- [C++ Data Structures and Algorithms](#c-data-structures-and-algorithms)
 	- [Table of Contents](#table-of-contents)
 	- [1.0 Data Structures](#10-data-structures)
 		- [1.1 Overview](#11-overview)
